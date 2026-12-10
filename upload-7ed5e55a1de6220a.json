@@ -1,0 +1,82 @@
+{
+ "_note": "Firm-level public data only. volume_band, cycle and reference_value are analyst judgments for planning, not reported figures. incumbent is set only where a public source names the vendor; everything else is 'unknown'. Each trigger carries its public source.",
+ "accounts": [
+  {"id": "bajaj-finance", "name": "Bajaj Finance", "segment": "bfsi_nbfc", "city": "PUN", "volume_band": 5, "incumbent": "unknown", "ai_status": "production", "cycle": "medium", "reference_value": 1.0, "notes": "Company says AI has handled about 20M customer calls, with a 100M target (Q3 FY26 call, via press)."},
+  {"id": "aditya-birla-capital", "name": "Aditya Birla Capital", "segment": "bfsi_nbfc", "city": "MUM", "volume_band": 4, "incumbent": "voice_ai_isv", "incumbent_note": "Blue Machines AI (press, May 2026)", "ai_status": "production", "cycle": "medium", "reference_value": 0.9},
+  {"id": "tata-capital", "name": "Tata Capital", "segment": "bfsi_nbfc", "city": "MUM", "volume_band": 4, "incumbent": "unknown", "ai_status": "unknown", "cycle": "medium", "reference_value": 0.9},
+  {"id": "shriram-finance", "name": "Shriram Finance", "segment": "bfsi_nbfc", "city": "CHE", "volume_band": 4, "incumbent": "unknown", "ai_status": "unknown", "cycle": "slow", "reference_value": 0.7},
+  {"id": "pb-fintech", "name": "PB Fintech (Policybazaar, Paisabazaar)", "segment": "bfsi_nbfc", "city": "NCR", "volume_band": 5, "incumbent": "unknown", "ai_status": "unknown", "cycle": "fast", "reference_value": 0.9, "notes": "Call-centre-led insurance distribution: very high outbound and inbound volume."},
+  {"id": "hdfc-life", "name": "HDFC Life", "segment": "bfsi_nbfc", "city": "MUM", "volume_band": 4, "incumbent": "unknown", "ai_status": "unknown", "cycle": "slow", "reference_value": 0.8},
+  {"id": "acko", "name": "Acko", "segment": "bfsi_nbfc", "city": "BLR", "volume_band": 3, "incumbent": "unknown", "ai_status": "unknown", "cycle": "fast", "reference_value": 0.6},
+  {"id": "muthoot-finance", "name": "Muthoot Finance", "segment": "bfsi_nbfc", "city": "CHE", "volume_band": 3, "incumbent": "unknown", "ai_status": "unknown", "cycle": "slow", "reference_value": 0.5},
+
+  {"id": "hdfc-bank", "name": "HDFC Bank", "segment": "bfsi_bank", "city": "MUM", "volume_band": 5, "incumbent": "unknown", "ai_status": "unknown", "cycle": "slow", "reference_value": 1.0},
+  {"id": "icici-bank", "name": "ICICI Bank", "segment": "bfsi_bank", "city": "MUM", "volume_band": 5, "incumbent": "unknown", "ai_status": "unknown", "cycle": "slow", "reference_value": 1.0},
+  {"id": "axis-bank", "name": "Axis Bank", "segment": "bfsi_bank", "city": "MUM", "volume_band": 5, "incumbent": "voice_ai_isv", "incumbent_note": "AXAA voicebot built with Vernacular.ai, now Skit.ai (2020 press)", "ai_status": "production", "cycle": "slow", "reference_value": 1.0},
+  {"id": "kotak-bank", "name": "Kotak Mahindra Bank", "segment": "bfsi_bank", "city": "MUM", "volume_band": 4, "incumbent": "unknown", "ai_status": "pilot", "cycle": "slow", "reference_value": 0.9, "notes": "Has run a phone-banking voicebot (trade press); current vendor not public."},
+  {"id": "sbi-card", "name": "SBI Card", "segment": "bfsi_bank", "city": "NCR", "volume_band": 4, "incumbent": "unknown", "ai_status": "unknown", "cycle": "slow", "reference_value": 0.8},
+  {"id": "idfc-first", "name": "IDFC FIRST Bank", "segment": "bfsi_bank", "city": "MUM", "volume_band": 4, "incumbent": "unknown", "ai_status": "unknown", "cycle": "medium", "reference_value": 0.7},
+
+  {"id": "meesho", "name": "Meesho", "segment": "digital_native", "city": "BLR", "volume_band": 4, "incumbent": "voice_stack", "incumbent_note": "ElevenLabs powers its support voice agent (ElevenLabs case study)", "ai_status": "production", "cycle": "fast", "reference_value": 0.9},
+  {"id": "swiggy", "name": "Swiggy", "segment": "digital_native", "city": "BLR", "volume_band": 4, "incumbent": "unknown", "ai_status": "unknown", "cycle": "fast", "reference_value": 0.9},
+  {"id": "eternal", "name": "Eternal (Zomato, Blinkit)", "segment": "digital_native", "city": "NCR", "volume_band": 4, "incumbent": "unknown", "ai_status": "unknown", "cycle": "fast", "reference_value": 0.9},
+  {"id": "zepto", "name": "Zepto", "segment": "digital_native", "city": "MUM", "volume_band": 3, "incumbent": "unknown", "ai_status": "unknown", "cycle": "fast", "reference_value": 0.7},
+  {"id": "flipkart", "name": "Flipkart", "segment": "digital_native", "city": "BLR", "volume_band": 5, "incumbent": "unknown", "ai_status": "unknown", "cycle": "medium", "reference_value": 1.0},
+  {"id": "urban-company", "name": "Urban Company", "segment": "digital_native", "city": "NCR", "volume_band": 3, "incumbent": "unknown", "ai_status": "unknown", "cycle": "fast", "reference_value": 0.6},
+  {"id": "razorpay", "name": "Razorpay", "segment": "digital_native", "city": "BLR", "volume_band": 3, "incumbent": "vobiz", "incumbent_note": "Named as a Vobiz customer (Inc42, Jun 2026)", "ai_status": "pilot", "cycle": "fast", "reference_value": 0.8},
+  {"id": "phonepe", "name": "PhonePe", "segment": "digital_native", "city": "BLR", "volume_band": 4, "incumbent": "unknown", "ai_status": "unknown", "cycle": "medium", "reference_value": 0.9},
+  {"id": "makemytrip", "name": "MakeMyTrip", "segment": "digital_native", "city": "NCR", "volume_band": 3, "incumbent": "unknown", "ai_status": "unknown", "cycle": "fast", "reference_value": 0.7},
+  {"id": "physicswallah", "name": "PhysicsWallah", "segment": "digital_native", "city": "NCR", "volume_band": 3, "incumbent": "unknown", "ai_status": "unknown", "cycle": "fast", "reference_value": 0.5, "notes": "Admissions counselling is call-heavy."},
+
+  {"id": "sarvam", "name": "Sarvam AI", "segment": "voice_ai_isv", "city": "BLR", "volume_band": 3, "incumbent": "exotel", "incumbent_note": "Exotel case example (Apr 2026); also listed as a Vobiz customer (Jun 2026)", "ai_status": "production", "cycle": "fast", "reference_value": 1.0},
+  {"id": "bolna", "name": "Bolna", "segment": "voice_ai_isv", "city": "BLR", "volume_band": 3, "incumbent": "vobiz", "incumbent_note": "Listed as a Vobiz customer (Inc42, Jun 2026)", "ai_status": "production", "cycle": "fast", "reference_value": 0.7},
+  {"id": "smallest-ai", "name": "Smallest.ai", "segment": "voice_ai_isv", "city": "BLR", "volume_band": 3, "incumbent": "vobiz", "incumbent_note": "Listed as a Vobiz customer (Inc42, Jun 2026)", "ai_status": "production", "cycle": "fast", "reference_value": 0.7},
+  {"id": "gnani", "name": "Gnani.ai", "segment": "voice_ai_isv", "city": "BLR", "volume_band": 3, "incumbent": "unknown", "ai_status": "production", "cycle": "fast", "reference_value": 0.7},
+  {"id": "ringg", "name": "Ringg AI", "segment": "voice_ai_isv", "city": "BLR", "volume_band": 2, "incumbent": "unknown", "ai_status": "production", "cycle": "fast", "reference_value": 0.6},
+  {"id": "squadstack", "name": "SquadStack", "segment": "voice_ai_isv", "city": "NCR", "volume_band": 3, "incumbent": "exotel", "incumbent_note": "Exotel case example (Apr 2026)", "ai_status": "production", "cycle": "fast", "reference_value": 0.6},
+  {"id": "skit", "name": "Skit.ai", "segment": "voice_ai_isv", "city": "BLR", "volume_band": 3, "incumbent": "exotel", "incumbent_note": "Exotel case example (Apr 2026)", "ai_status": "production", "cycle": "fast", "reference_value": 0.6},
+  {"id": "yellow-ai", "name": "Yellow.ai", "segment": "voice_ai_isv", "city": "BLR", "volume_band": 3, "incumbent": "unknown", "ai_status": "production", "cycle": "medium", "reference_value": 0.8},
+  {"id": "haptik", "name": "Haptik", "segment": "voice_ai_isv", "city": "MUM", "volume_band": 3, "incumbent": "unknown", "ai_status": "production", "cycle": "medium", "reference_value": 0.7},
+  {"id": "blue-machines", "name": "Blue Machines AI", "segment": "voice_ai_isv", "city": "BLR", "volume_band": 2, "incumbent": "unknown", "ai_status": "production", "cycle": "fast", "reference_value": 0.6},
+
+  {"id": "firstsource", "name": "Firstsource", "segment": "bpo_cx", "city": "MUM", "volume_band": 5, "incumbent": "unknown", "ai_status": "pilot", "cycle": "medium", "reference_value": 0.8},
+  {"id": "teleperformance-in", "name": "Teleperformance India", "segment": "bpo_cx", "city": "NCR", "volume_band": 5, "incumbent": "unknown", "ai_status": "unknown", "cycle": "slow", "reference_value": 0.8},
+  {"id": "concentrix-in", "name": "Concentrix India", "segment": "bpo_cx", "city": "BLR", "volume_band": 5, "incumbent": "unknown", "ai_status": "unknown", "cycle": "slow", "reference_value": 0.8},
+  {"id": "hgs", "name": "Hinduja Global Solutions", "segment": "bpo_cx", "city": "MUM", "volume_band": 4, "incumbent": "unknown", "ai_status": "unknown", "cycle": "medium", "reference_value": 0.6},
+  {"id": "ienergizer", "name": "iEnergizer", "segment": "bpo_cx", "city": "NCR", "volume_band": 4, "incumbent": "unknown", "ai_status": "unknown", "cycle": "medium", "reference_value": 0.5},
+
+  {"id": "practo", "name": "Practo", "segment": "healthcare", "city": "BLR", "volume_band": 2, "incumbent": "voice_ai_isv", "incumbent_note": "Ringg AI booking agent, ~1,000 bookings a day (Ringg case study, May 2026)", "ai_status": "production", "cycle": "fast", "reference_value": 0.7},
+  {"id": "apollo-247", "name": "Apollo 24|7 / Apollo Hospitals", "segment": "healthcare", "city": "CHE", "volume_band": 4, "incumbent": "unknown", "ai_status": "unknown", "cycle": "medium", "reference_value": 0.9},
+  {"id": "tata-1mg", "name": "Tata 1mg", "segment": "healthcare", "city": "NCR", "volume_band": 3, "incumbent": "unknown", "ai_status": "unknown", "cycle": "medium", "reference_value": 0.7},
+  {"id": "pharmeasy", "name": "PharmEasy", "segment": "healthcare", "city": "MUM", "volume_band": 3, "incumbent": "unknown", "ai_status": "unknown", "cycle": "fast", "reference_value": 0.5},
+  {"id": "narayana-health", "name": "Narayana Health", "segment": "healthcare", "city": "BLR", "volume_band": 3, "incumbent": "unknown", "ai_status": "unknown", "cycle": "medium", "reference_value": 0.6},
+
+  {"id": "amex-gcc", "name": "American Express (India centres)", "segment": "gcc", "city": "NCR", "volume_band": 4, "incumbent": "unknown", "ai_status": "unknown", "cycle": "slow", "reference_value": 0.8},
+  {"id": "optum-gcc", "name": "Optum (India centres)", "segment": "gcc", "city": "HYD", "volume_band": 4, "incumbent": "unknown", "ai_status": "unknown", "cycle": "slow", "reference_value": 0.7},
+  {"id": "walmart-gt", "name": "Walmart Global Tech India", "segment": "gcc", "city": "BLR", "volume_band": 3, "incumbent": "unknown", "ai_status": "unknown", "cycle": "slow", "reference_value": 0.8},
+  {"id": "lowes-india", "name": "Lowe's India", "segment": "gcc", "city": "BLR", "volume_band": 3, "incumbent": "unknown", "ai_status": "unknown", "cycle": "medium", "reference_value": 0.6},
+  {"id": "jpmc-india", "name": "JPMorgan Chase (India centres)", "segment": "gcc", "city": "MUM", "volume_band": 4, "incumbent": "unknown", "ai_status": "unknown", "cycle": "slow", "reference_value": 0.8}
+ ],
+ "triggers": [
+  {"account": "bajaj-finance", "date": "2026-02-15", "type": "ai_adoption", "title": "About 20M customer calls handled by AI so far, 100M targeted within a year (Q3 earnings call)", "source": "https://trak.in/stories/bajaj-finance-will-use-ai-for-managing-100-million-customer-calls-by-2027/"},
+  {"account": "aditya-birla-capital", "date": "2026-05-05", "type": "ai_adoption", "title": "Conversational AI agents with Blue Machines AI scale outreach 4-5x across seven business lines", "source": "https://newsable.asianetnews.com/amp/business/aditya-birla-capital-boosts-customer-outreach-5x-with-new-conversational-ai-articleshow-667z4on"},
+  {"account": "meesho", "date": "2026-03-01", "type": "product_launch", "title": "Launches Vaani, a Hindi and English voice shopping assistant; 1.5M users in phase one (Mar 2026)", "source": "https://yourstory.com/2026/03/meesho-launches-ai-shopping-assistant-vaani"},
+  {"account": "bolna", "date": "2026-01-20", "type": "funding", "title": "Raises $6.3M led by General Catalyst for its India voice orchestration platform", "source": "https://techcrunch.com/2026/01/20/bolna-nabs-6-3-million-from-general-catalyst-for-its-india-focused-voice-orchestration-platform/"},
+  {"account": "gnani", "date": "2026-03-31", "type": "funding", "title": "Raises $10M led by Aavishkaar Capital to scale voice AI agents", "source": "https://www.businesstoday.in/amp/technology/story/gnaniai-raises-10-million-in-funding-from-aavishkaar-capital-to-scale-global-voice-ai-push-523218-2026-03-31"},
+  {"account": "smallest-ai", "date": "2026-08-08", "type": "funding", "title": "Raises $13M Series A led by Seligman Ventures; runs its own speech models", "source": "https://india.entrepreneur.com/?p=98523"},
+  {"account": "ringg", "date": "2026-08-25", "type": "funding", "title": "Gets $10M from Peak XV to push voice AI past the phone call", "source": "https://techcrunch.com/2026/08/25/indias-ringg-gets-backing-from-peak-xv-as-it-pushes-voice-ai-past-the-phone-call"},
+  {"account": "practo", "date": "2026-05-13", "type": "ai_adoption", "title": "Voice AI booking agent handles about 1,000 appointments a day (Ringg case study)", "source": "https://www.ringg.ai/case-studies/practo"},
+  {"account": "firstsource", "date": "2026-02-05", "type": "ai_adoption", "title": "Partners with Prosper AI to add voice AI to healthcare revenue-cycle work", "source": "https://www.businesswire.com/news/home/20260205435048/en/Firstsource-and-Prosper-AI-Partner-to-Advance-Healthcare-Revenue-Cycle-Management-with-Next-Level-Voice-AI-Capabilities"},
+  {"account": "yellow-ai", "date": "2026-05-06", "type": "product_launch", "title": "Launches Nexus Vox enterprise voice AI, claims under 400 ms latency and telephony deployment", "source": "https://m.thewire.in/article/ptiprnews/built-in-bharat-yellow-ai-launches-nexus-vox-the-first-enterprise-voice-ai-that-can-clone-any-voice-and-deploy-it-across-500-languages-in-under-a-second"},
+  {"account": "sarvam", "date": "2026-04-02", "type": "competitor_signal", "title": "Named by Exotel as a voice AI case example on its infrastructure", "source": "https://exotel.com/blog/voice-ai-india-infrastructure-exotel/"},
+  {"account": "squadstack", "date": "2026-04-02", "type": "competitor_signal", "title": "Named by Exotel as a voice AI case example (lending and collections)", "source": "https://exotel.com/blog/voice-ai-india-infrastructure-exotel/"},
+  {"account": "skit", "date": "2026-04-02", "type": "competitor_signal", "title": "Named by Exotel as a voice AI case example (insurance and banking)", "source": "https://exotel.com/blog/voice-ai-india-infrastructure-exotel/"},
+  {"account": "razorpay", "date": "2026-06-06", "type": "competitor_signal", "title": "Listed as a customer of Vobiz, a Bengaluru voice AI telephony provider", "source": "https://inc42.com/startups/how-vobiz-ai-is-building-the-backbone-of-indias-voice-ai-boom/"},
+  {"account": "bolna", "date": "2026-06-06", "type": "competitor_signal", "title": "Listed as a customer of Vobiz", "source": "https://inc42.com/startups/how-vobiz-ai-is-building-the-backbone-of-indias-voice-ai-boom/"},
+  {"account": "smallest-ai", "date": "2026-06-06", "type": "competitor_signal", "title": "Listed as a customer of Vobiz", "source": "https://inc42.com/startups/how-vobiz-ai-is-building-the-backbone-of-indias-voice-ai-boom/"}
+ ],
+ "sector_triggers": [
+  {"date": "2026-09-18", "type": "regulatory", "segments": ["bfsi_nbfc", "bfsi_bank", "digital_native", "voice_ai_isv", "bpo_cx", "healthcare"], "title": "TRAI Third Amendment to TCCCPR: automated (A2P) calls must be pre-declared with their CLIs or are treated as spam; faster action on flagged senders", "source": "https://www.trai.gov.in/sites/default/files/2026-09/PR_No119of2026.pdf"},
+  {"date": "2026-07-10", "type": "regulatory", "segments": ["bfsi_nbfc", "bfsi_bank"], "title": "TRAI clarifies the 1600 series for service and transactional calls by RBI, SEBI, IRDAI and PFRDA regulated entities", "source": "https://www.scconline.com/blog/post/2026/07/18/trai-clarifies-1600-and-140-series-number-framework/"}
+ ]
+}

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India account radar for Telnyx's founding pod</title>
+<meta name="description" content="A territory tool for an AE and Forward Deployed Engineer pod selling voice, SIP and voice AI infrastructure in India. Ranks Indian banks, NBFCs, insurers, digital natives, voice AI platforms, BPOs, healthcare firms and GCCs by fit and timing, with live re-weighting, a first workload per account, competitive notes and a 90-day plan. Built from public firm-level data by Chirag Kode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* A pod's Monday territory review: ranked accounts drawn as stacked score bars, weights you can argue with,
+   the first workload for each account, and the plan. Paper ground, deep green ink, one signal green for timing. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#0d1512);--panel:light-dark(#fffdf8,#14201b);--ink:light-dark(#0f2a20,#e8f2ec);--mute:light-dark(#56675f,#9fb5aa);--rule:light-dark(#d9d3c4,#26372f);--sig:light-dark(#0a8a5f,#3ee0a6);--sigt:light-dark(#ffffff,#08231a);--c1:light-dark(#0f2a20,#e8f2ec);--c2:light-dark(#3d6b59,#8fc2ab);--c3:light-dark(#7d9d8f,#5d8c78);--c4:light-dark(#a9bfb4,#3f6656);--c5:light-dark(#c9d6cf,#2f4d41);--c6:light-dark(#d9c9a3,#6b5d3a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.015em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.2vw,48px);font-weight:800;text-wrap:balance;max-width:24ch}
+h2{font-size:24px;font-weight:800;margin:0 0 12px}
+h3{font-size:18px;font-weight:600;margin:20px 0 6px}
+a{color:inherit;text-decoration-color:var(--sig);text-underline-offset:3px}
+code{font-size:.92em}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kicker{font:600 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sig);margin:0 0 10px}
+.lede{color:var(--mute);max-width:72ch;margin:12px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:2px;margin-top:22px;border-top:3px solid var(--ink)}
+.kpi{padding:12px 12px 4px 0}
+.kpi b{display:block;font:800 clamp(26px,3vw,36px)/1 Archivo,sans-serif;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+nav button,.btn{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:0 0 10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bars{display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;cursor:pointer;padding:3px 4px;border-radius:6px;border:0;background:none;color:inherit;text-align:left;font-family:inherit}
+.bar:hover{background:color-mix(in srgb,var(--sig) 9%,transparent)}
+.bar .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .tr{display:flex;height:18px;background:color-mix(in srgb,var(--rule) 45%,transparent);border-radius:3px;overflow:hidden}
+.bar .tr i{display:block;height:100%}
+.bar .v{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.lvl{display:inline-block;font:600 11px Inter;padding:1px 7px;border-radius:9px;margin-right:6px;border:1px solid var(--ink);white-space:nowrap}
+.lvl.t1{background:var(--sig);border-color:var(--sig);color:var(--sigt)}
+.lvl.w{opacity:.55}
+.ctl label{display:grid;grid-template-columns:minmax(0,1fr) 3.4em;gap:4px 10px;font-size:14px;margin-bottom:12px}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--sig);height:28px}
+.ctl output{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.big{font:800 30px/1.1 Archivo,sans-serif}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+select,input[type=search]{font:16px Inter,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--rule);background:var(--panel);color:var(--ink)}
+input[type=search]{flex:1 1 14em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 6px;white-space:nowrap}
+td{border-bottom:1px solid var(--rule);padding:9px 6px;vertical-align:top}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody.click tr{cursor:pointer}
+tbody.click tr:hover{background:color-mix(in srgb,var(--sig) 7%,transparent)}
+.heat td,.heat th{text-align:center}
+.heat td{font-variant-numeric:tabular-nums;font-weight:600}
+.feed{padding:0;margin:0}
+.feed li{margin:0 0 12px;list-style:none}
+.feed time{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px;display:block}
+.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;border:1px solid var(--rule);margin-right:6px;white-space:nowrap}
+.chip.hot{border-color:var(--sig);color:var(--sig)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22em),1fr));gap:14px}
+.card h3{margin-top:0}
+.pod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 18px;font-size:14px;margin-top:8px}
+.pod b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:600px){.pod{grid-template-columns:minmax(0,1fr)}}
+.plan{max-width:80ch}
+.plan table{margin:10px 0 18px}
+.small{font-size:13px;color:var(--mute)}
+dialog{border:0;border-radius:12px;padding:0;max-width:min(720px,94vw);width:100%;background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0 /.35)}
+dialog::backdrop{background:rgb(10 25 20 /.55)}
+.dl{padding:22px}
+.dl header{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.parts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:14px;margin:12px 0}
+.parts span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}
+footer{color:var(--mute);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:600px){.bar{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 2.4em;font-size:13px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
+@media(prefers-reduced-motion:no-preference){.bar .tr i{transition:width .35s ease}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <p class="kicker">India account radar · founding AE + FDE pod</p>
+  <h1 id="finding">India account radar for Telnyx</h1>
+  <p class="lede">Ranks Indian lenders, insurers, banks, digital natives, voice AI platforms, BPOs, healthcare firms and GCCs by fit and timing for Telnyx voice, SIP and voice AI. Each account gets the first workload the pod would land, what the AE and the FDE each do, and the competitive angle. Public firm-level data only. Built by Chirag Kode as an application project; not affiliated with Telnyx.</p>
+  <div class="kpis" id="kpis"></div>
+  <nav role="tablist" id="tabs">
+    <button role="tab" data-v="radar" aria-selected="true">Radar</button>
+    <button role="tab" data-v="pod">Tier 1 pod board</button>
+    <button role="tab" data-v="accounts">All accounts</button>
+    <button role="tab" data-v="compete">Competition</button>
+    <button role="tab" data-v="heatmap">Segment × city</button>
+    <button role="tab" data-v="triggers">Trigger feed</button>
+    <button role="tab" data-v="plan">90-day plan</button>
+    <button role="tab" data-v="method">Method</button>
+  </nav>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<section data-view="radar">
+  <div class="grid">
+    <div class="panel">
+      <h2>Top 20 accounts, score by factor</h2>
+      <div class="legend" id="legend"></div>
+      <div class="bars" id="bars"></div>
+      <p class="small" style="margin-top:12px">Click a row for the first workload, the AE and FDE moves, triggers and the competitive note. Green is timing: the reason to call this month.</p>
+    </div>
+    <div>
+      <div class="panel ctl">
+        <h2>Weights</h2>
+        <div id="sliders"></div>
+        <button class="btn" id="reset" type="button">Reset weights</button>
+      </div>
+      <div class="panel ctl" style="margin-top:16px">
+        <h2>Usage maths, Tier 1</h2>
+        <label for="rate">Blended rate per minute, USD<output id="rateOut"></output><input id="rate" type="range" min="0.003" max="0.06" step="0.001"></label>
+        <label for="share">Minutes moved by the first workload<output id="shareOut"></output><input id="share" type="range" min="0.05" max="0.6" step="0.05"></label>
+        <label for="wl">Workloads per account at maturity<output id="wlOut"></output><input id="wl" type="range" min="1" max="6" step="1"></label>
+        <p style="margin:0"><span class="big" id="pipe"></span><br><span class="small" id="pipeNote"></span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-view="pod" hidden>
+  <h2>Tier 1: the ten accounts the pod works first</h2>
+  <p class="small" style="margin-top:-4px">The job post asks the AE to own 30-40 named accounts and narrow to about ten Tier 1 accounts with $1M+ potential. These are the top ten at the current weights.</p>
+  <div class="cards" id="podCards"></div>
+</section>
+
+<section data-view="accounts" hidden>
+  <div class="filters">
+    <input type="search" id="q" placeholder="Search accounts" aria-label="Search accounts">
+    <select id="fCity" aria-label="City"></select>
+    <select id="fSeg" aria-label="Segment"></select>
+    <select id="fLvl" aria-label="Attention"><option value="">All levels</option><option>Tier 1</option><option>Named</option><option>Watch</option></select>
+    <select id="fRoute" aria-label="Route"></select>
+    <button class="btn" id="copyCsv" type="button">Copy as CSV</button>
+  </div>
+  <div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Account</th><th>City</th><th>Segment</th><th>Level</th><th>Score</th><th>First workload</th><th>Voice vendor (public)</th></tr></thead><tbody id="rows" class="click"></tbody></table></div>
+  <p class="small" id="count"></p>
+</section>
+
+<section data-view="compete" hidden>
+  <h2>Who the pod meets in India, and how to play it</h2>
+  <p class="small" style="margin-top:-4px">Vendor names are shown only where a public source names them. Counts are accounts in this radar.</p>
+  <div class="cards" id="battle"></div>
+  <h3>Also in the market</h3>
+  <p style="max-width:80ch">Gupshup leads on WhatsApp and conversational messaging. Route Mobile (majority owned by Proximus) and Kaleyra (owned by Tata Communications) are strong in A2P SMS and enterprise messaging. Tata Communications, Airtel and Jio sell direct trunks and their own CPaaS. The pod's lane is the voice AI workload: numbers, SIP, media and models on one network, with an engineer who gets it live.</p>
+</section>
+
+<section data-view="heatmap" hidden>
+  <h2>Average score by segment and city</h2>
+  <p class="small">Cell = average score (account count). Darker green = hotter territory. Bengaluru is the pod's base; Mumbai is where most BFSI buyers sit.</p>
+  <div class="scroll"><table class="heat" id="heat"></table></div>
+</section>
+
+<section data-view="triggers" hidden>
+  <h2>Trigger feed, newest first</h2>
+  <p class="small">Every trigger links to its public source. Each one halves in value every <span id="hl"></span> days. Sector-wide regulatory triggers apply to every account in the segments they touch.</p>
+  <ul class="feed" id="feed"></ul>
+</section>
+
+<section data-view="plan" hidden><div class="plan panel"><!--__PLAN__--></div></section>
+
+<section data-view="method" hidden><div class="plan panel">
+  <h2>How the score works</h2>
+  <p>Each account gets 0 to 100 from seven factors. Every weight moves on the Radar tab; the source of truth is <code>radar/config.py</code>.</p>
+  <ul>
+    <li><strong>Workload fit:</strong> how close the segment is to usage-heavy voice and voice AI. Voice AI platforms first, then NBFCs and insurers, digital natives, BPOs, banks, healthcare and GCCs.</li>
+    <li><strong>Voice volume:</strong> a 1 to 5 band for the account's call traffic. Analyst judgment from public profiles, not a reported figure.</li>
+    <li><strong>Timing:</strong> dated public triggers: voice AI rollouts, funding rounds, launches, competitor customer lists and TRAI rule changes. Each halves in value every 120 days.</li>
+    <li><strong>Displacement:</strong> how open the current voice vendor is to a second carrier or a swap. Set only where a public source names the vendor.</li>
+    <li><strong>AI maturity:</strong> voice AI in production or pilot means a workload the FDE can move in weeks.</li>
+    <li><strong>Cycle speed:</strong> digital natives and platforms close in a quarter; banks take longer.</li>
+    <li><strong>Reference value:</strong> how much the logo helps the next India deal.</li>
+  </ul>
+  <h3>Levels and routes</h3>
+  <p>Top ten = Tier 1, next 30 = Named, the rest = Watch, mirroring the job post. Voice AI platforms route to an ISV / platform motion (sell to the builder as its carrier). Large enterprises route to the pod's enterprise motion, the rest to a faster velocity motion.</p>
+  <h3>Usage maths</h3>
+  <p>First workload ARR = monthly minutes for the band × 12 × share moved × blended rate. Minutes per band, the rate and the share are planning assumptions to replace with Telnyx's India rate card and real traffic data.</p>
+  <h3>Data and limits</h3>
+  <p>Public firm-level data only: company press, news, vendor case studies, regulator releases and public job boards. No LinkedIn scraping and no personal contact data; robots.txt respected. Which Telnyx products can be sold domestically in India, and on what licence, has to be confirmed with Telnyx legal and product; this radar does not assume it. <span id="metaLine"></span></p>
+</div></section>
+</div></main>
+
+<footer class="band" style="padding-top:0"><div class="wrap">Built by Chirag Kode (Mumbai) from public sources. Source code and data in this repository. Not affiliated with or endorsed by Telnyx.</div></footer>
+
+<dialog id="dlg"><div class="dl" id="dlBody"></div></dialog>
+
+<script>
+{
+const DATA = /*__DATA__*/null;
+const M = DATA.meta, A = DATA.accounts;
+const FACT = ["timing","workload_fit","voice_volume","displacement","ai_maturity","cycle_speed","reference_value"];
+const FNAME = {timing:"Timing",workload_fit:"Workload fit",voice_volume:"Voice volume",displacement:"Displacement",ai_maturity:"AI maturity",cycle_speed:"Cycle speed",reference_value:"Reference value"};
+const FCOL = {timing:"var(--sig)",workload_fit:"var(--c1)",voice_volume:"var(--c2)",displacement:"var(--c3)",ai_maturity:"var(--c4)",cycle_speed:"var(--c5)",reference_value:"var(--c6)"};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const $ = id => document.getElementById(id);
+const store = {get(k){try{return JSON.parse(localStorage.getItem("txradar:"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("txradar:"+k,JSON.stringify(v))}catch(e){}}};
+let W = Object.assign({}, M.weights, store.get("w") || {});
+let rate = store.get("rate") ?? M.rate, share = store.get("share") ?? M.share, wl = store.get("wl") ?? M.workloads_mature;
+const lvlClass = l => l==="Tier 1"?"t1":(l==="Watch"?"w":"");
+const fmtUSD = n => n>=1e6 ? "$"+(n/1e6).toFixed(1)+"M" : "$"+Math.round(n/1e3)+"k";
+const firstArr = a => a.monthly_minutes*12*share*rate;
+
+function rescore(){
+  const tot = FACT.reduce((s,f)=>s+Number(W[f]),0) || 1;
+  for (const a of A){ a.p={}; let s=0; for (const f of FACT){ const v=a.factors[f]*W[f]*100/tot; a.p[f]=v; s+=v; } a.s=Math.round(s*10)/10; }
+  A.sort((x,y)=>y.s-x.s);
+  A.forEach((a,i)=>{ a.r=i+1; a.l = a.r<=10?"Tier 1":(a.r<=40?"Named":"Watch"); });
+}
+function kpis(){
+  const t1=A.filter(a=>a.l==="Tier 1");
+  const trig=A.reduce((n,a)=>n+a.triggers.filter(t=>!t.sector&&t.days_old<=365).length,0);
+  const mature=t1.reduce((s,a)=>s+firstArr(a)*wl,0);
+  const k=[[A.length,"accounts scored"],[Object.keys(M.segments).length,"segments"],[trig,"account triggers in 12 months"],[A.filter(a=>a.incumbent!=="unknown").length,"with a public voice vendor"],[fmtUSD(mature),"Tier 1 usage at maturity"]];
+  $("kpis").innerHTML=k.map(([v,l])=>`<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+  const by={}; t1.forEach(a=>by[a.segment]=(by[a.segment]||0)+1);
+  const best=Object.entries(by).sort((x,y)=>y[1]-x[1])[0];
+  $("finding").textContent = best ? `${best[1]} of the 10 Tier 1 accounts for Telnyx India are ${M.segments[best[0]].toLowerCase()}s` : "India account radar for Telnyx";
+}
+function bars(){
+  $("legend").innerHTML=FACT.map(f=>`<span><i style="background:${FCOL[f]}"></i>${FNAME[f]}</span>`).join("");
+  $("bars").innerHTML=A.slice(0,20).map(a=>`<button class="bar" data-id="${esc(a.id)}" type="button"><span class="nm"><span class="lvl ${lvlClass(a.l)}">${esc(a.l)}</span>${esc(a.name)}</span><span class="tr">${FACT.map(f=>`<i style="width:${a.p[f].toFixed(2)}%;background:${FCOL[f]}" title="${FNAME[f]} ${a.p[f].toFixed(1)}"></i>`).join("")}</span><span class="v">${a.s.toFixed(0)}</span></button>`).join("");
+}
+function sliders(){
+  $("sliders").innerHTML=FACT.map(f=>`<label for="w_${f}">${FNAME[f]}<output id="o_${f}">${W[f]}</output><input id="w_${f}" data-f="${f}" type="range" min="0" max="40" value="${W[f]}"></label>`).join("");
+}
+function pipeline(){
+  const t1=A.filter(a=>a.l==="Tier 1");
+  const first=t1.reduce((s,a)=>s+firstArr(a),0);
+  const million=t1.filter(a=>firstArr(a)*wl>=1e6).length;
+  $("rateOut").textContent="$"+Number(rate).toFixed(3); $("shareOut").textContent=Math.round(share*100)+"%"; $("wlOut").textContent=wl;
+  $("pipe").textContent=`${fmtUSD(first)} first-workload ARR`;
+  $("pipeNote").textContent=`${fmtUSD(first*wl)} at ${wl} workloads each. ${million} of 10 Tier 1 accounts clear $1M at maturity. Planning assumptions, not a forecast or Telnyx pricing.`;
+}
+function opts(id,label,vals){ $(id).innerHTML=`<option value="">${label}</option>`+vals.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join(""); }
+function filtered(){
+  const q=$("q").value.toLowerCase(), c=$("fCity").value, s=$("fSeg").value, l=$("fLvl").value, r=$("fRoute").value;
+  return A.filter(a=>(!q||a.name.toLowerCase().includes(q))&&(!c||a.city===c)&&(!s||a.segment===s)&&(!l||a.l===l)&&(!r||a.route===r));
+}
+function table(){
+  const rows=filtered();
+  $("rows").innerHTML=rows.map(a=>`<tr data-id="${esc(a.id)}"><td class="n" data-l="#">${a.r}</td><td data-l="Account"><strong>${esc(a.name)}</strong></td><td data-l="City">${esc(a.city_label)}</td><td data-l="Segment">${esc(a.segment_label)}</td><td data-l="Level"><span class="lvl ${lvlClass(a.l)}">${esc(a.l)}</span></td><td class="n" data-l="Score">${a.s.toFixed(1)}</td><td data-l="First workload">${esc(a.workload)}</td><td data-l="Voice vendor">${esc(a.incumbent==="unknown"?"Not public":(a.incumbent_note||a.incumbent_label))}</td></tr>`).join("");
+  $("count").textContent=`${rows.length} of ${A.length} accounts shown.`;
+}
+function pod(){
+  $("podCards").innerHTML=A.filter(a=>a.l==="Tier 1").map(a=>{
+    const t=a.triggers.find(x=>!x.sector)||a.triggers[0];
+    return `<article class="panel card"><p class="small" style="margin:0">#${a.r} · ${esc(a.segment_label)} · ${esc(a.city_label)} · ${esc(a.route)}</p><h3><a href="#" data-id="${esc(a.id)}">${esc(a.name)}</a></h3><p style="margin:0"><strong>${esc(a.workload)}</strong> · ${fmtUSD(firstArr(a))} first-workload ARR</p>${t?`<p class="small" style="margin:6px 0 0">${esc(t.date)}: ${esc(t.title)}</p>`:""}<div class="pod"><div><b>AE</b>${esc(a.ae_move)}</div><div><b>FDE</b>${esc(a.fde_move)}</div></div></article>`;}).join("");
+}
+function battle(){
+  const n={}; A.forEach(a=>n[a.incumbent]=(n[a.incumbent]||0)+1);
+  $("battle").innerHTML=Object.entries(M.incumbents).map(([k,v])=>`<article class="panel card"><h3>${esc(v.label)} <span class="small">${n[k]?`· ${n[k]} account${n[k]>1?"s":""}`:"· none named yet"}</span></h3><p style="margin:0">${esc(v.card)}</p></article>`).join("");
+}
+function heat(){
+  const cs=Object.keys(M.cities), sg=Object.keys(M.segments);
+  const cell=(c,s)=>{const xs=A.filter(a=>a.city===c&&a.segment===s); if(!xs.length) return `<td class="small">–</td>`; const av=xs.reduce((t,a)=>t+a.s,0)/xs.length; const pct=Math.max(0,Math.min(1,(av-40)/45)); return `<td style="background:color-mix(in srgb,var(--sig) ${Math.round(pct*65)}%,transparent)">${av.toFixed(0)} <span class="small">(${xs.length})</span></td>`;};
+  $("heat").innerHTML=`<thead><tr><th>Segment</th>${cs.map(c=>`<th>${esc(M.cities[c])}</th>`).join("")}</tr></thead><tbody>${sg.map(s=>`<tr><th style="text-align:left">${esc(M.segments[s])}</th>${cs.map(c=>cell(c,s)).join("")}</tr>`).join("")}</tbody>`;
+}
+function feed(){
+  const own=A.flatMap(a=>a.triggers.filter(t=>!t.sector).map(t=>({...t,who:a.name})));
+  const sec=(M.sector_triggers||[]).map(t=>({...t,who:"Sector: "+t.segments.map(s=>M.segments[s]).join(", ")}));
+  const ts=[...own,...sec].sort((x,y)=>y.date.localeCompare(x.date));
+  $("feed").innerHTML=ts.map(t=>`<li><time>${esc(t.date)}</time><span class="chip ${t.type==="ai_adoption"||t.type==="funding"?"hot":""}">${esc(t.type.replace(/_/g," "))}</span><strong>${esc(t.who)}</strong>: ${esc(t.title)} <a href="${esc(t.source)}" target="_blank" rel="noopener">source</a></li>`).join("");
+}
+function open(id){
+  const a=A.find(x=>x.id===id); if(!a) return;
+  $("dlBody").innerHTML=`<header><div><h2 style="margin:0">${esc(a.name)}</h2><p class="small" style="margin:4px 0 0">${esc(a.city_label)} · ${esc(a.segment_label)} · ${esc(a.route)}</p></div><button class="btn" type="button" id="close">Close</button></header>
+  <p style="margin:14px 0 0"><span class="lvl ${lvlClass(a.l)}">${esc(a.l)}</span><b class="big">${a.s.toFixed(1)}</b> <span class="small">rank ${a.r} of ${A.length}</span></p>
+  <div class="parts">${FACT.map(f=>`<span><i style="display:inline-block;width:10px;height:10px;background:${FCOL[f]};margin-right:6px"></i>${FNAME[f]}</span><span>${a.p[f].toFixed(1)}</span>`).join("")}</div>
+  <h3>Why now</h3><p style="margin:0">${esc(a.angle)}</p>
+  ${a.triggers.length?`<ul class="feed" style="margin-top:8px">${a.triggers.map(t=>`<li><time>${esc(t.date)} · ${esc(t.type.replace(/_/g," "))}${t.sector?" · sector-wide":""}</time>${esc(t.title)} <a href="${esc(t.source)}" target="_blank" rel="noopener">source</a></li>`).join("")}</ul>`:""}
+  <h3>First workload: ${esc(a.workload)}</h3>
+  <div class="pod"><div><b>AE</b>${esc(a.ae_move)}</div><div><b>FDE</b>${esc(a.fde_move)}</div></div>
+  <p class="small">Sizing: about ${(a.monthly_minutes/1e6).toFixed(1)}M minutes a month (band ${a.volume_band}), ${fmtUSD(firstArr(a))} first-workload ARR, ${fmtUSD(firstArr(a)*wl)} at ${wl} workloads. Planning assumptions.</p>
+  <h3>Current voice vendor</h3><p style="margin:0">${esc(a.incumbent==="unknown"?"Not public.":(a.incumbent_note||a.incumbent_label))} ${esc(a.battlecard)}</p>
+  <h3>Entry personas (titles)</h3><ul>${a.personas.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>
+  ${a.notes?`<h3>Notes</h3><p style="margin:0">${esc(a.notes)}</p>`:""}`;
+  $("close").onclick=()=>$("dlg").close();
+  $("dlg").showModal();
+}
+function all(){ rescore(); kpis(); bars(); pipeline(); pod(); table(); heat(); }
+
+opts("fCity","All cities",Object.entries(M.cities));
+opts("fSeg","All segments",Object.entries(M.segments));
+opts("fRoute","All routes",[...new Set(A.map(a=>a.route))].map(r=>[r,r]));
+sliders();
+$("sliders").addEventListener("input",e=>{const f=e.target.dataset.f; if(!f) return; W[f]=Number(e.target.value); $("o_"+f).textContent=W[f]; store.set("w",W); all();});
+$("rate").value=rate; $("share").value=share; $("wl").value=wl;
+$("rate").addEventListener("input",e=>{rate=Number(e.target.value);store.set("rate",rate);pipeline();kpis();pod();});
+$("share").addEventListener("input",e=>{share=Number(e.target.value);store.set("share",share);pipeline();kpis();pod();});
+$("wl").addEventListener("input",e=>{wl=Number(e.target.value);store.set("wl",wl);pipeline();kpis();});
+$("reset").addEventListener("click",()=>{W=Object.assign({},M.weights);store.set("w",W);sliders();all();});
+for (const id of ["q","fCity","fSeg","fLvl","fRoute"]) $(id).addEventListener("input",table);
+$("bars").addEventListener("click",e=>{const b=e.target.closest(".bar"); if(b) open(b.dataset.id);});
+$("rows").addEventListener("click",e=>{const r=e.target.closest("tr"); if(r) open(r.dataset.id);});
+$("podCards").addEventListener("click",e=>{const x=e.target.closest("[data-id]"); if(x){e.preventDefault(); open(x.dataset.id);}});
+$("dlg").addEventListener("click",e=>{if(e.target.id==="dlg") $("dlg").close();});
+$("copyCsv").addEventListener("click",async()=>{
+  const rows=[["rank","level","account","city","segment","score","route","first_workload","voice_vendor"],...filtered().map(a=>[a.r,a.l,a.name,a.city_label,a.segment_label,a.s,a.route,a.workload,a.incumbent==="unknown"?"":a.incumbent_label])];
+  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n");
+  try{await navigator.clipboard.writeText(csv);$("copyCsv").textContent="Copied";}catch(e){$("copyCsv").textContent="Copy blocked";}
+  setTimeout(()=>$("copyCsv").textContent="Copy as CSV",1800);
+});
+function show(v){
+  if(!document.querySelector(`[data-view="${v}"]`)) v="radar";
+  document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==v);
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v));
+}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; history.replaceState(null,"","#"+b.dataset.v); show(b.dataset.v);});
+window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
+$("hl").textContent=M.half_life_days;
+$("metaLine").textContent=`Data as of ${M.as_of}, mode: ${M.mode}, built ${M.generated_at}.`;
+battle(); feed(); all();
+show(location.hash.slice(1)||"radar");
+}
+</script>
+</body>
+</html>
