@@ -262,7 +262,7 @@ function kpis(){
   $("kpis").innerHTML=k.map(([v,l])=>`<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
   const by={}; t1.forEach(a=>by[a.segment]=(by[a.segment]||0)+1);
   const best=Object.entries(by).sort((x,y)=>y[1]-x[1])[0];
-  $("finding").textContent = best ? `${best[1]} of the 10 Tier 1 accounts for Telnyx India are ${M.segments[best[0]].toLowerCase()}s` : "India account radar for Telnyx";
+  $("finding").textContent = best ? `${best[1]} of the 10 Tier 1 accounts for Telnyx India are ${({voice_ai_isv:"Indian voice AI platforms",bfsi_nbfc:"NBFCs and insurers",digital_native:"digital natives",bpo_cx:"BPO and CX operators",bfsi_bank:"banks",healthcare:"healthcare firms",gcc:"global capability centres"})[best[0]] || M.segments[best[0]]}` : "India account radar for Telnyx";
 }
 function bars(){
   $("legend").innerHTML=FACT.map(f=>`<span><i style="background:${FCOL[f]}"></i>${FNAME[f]}</span>`).join("");
